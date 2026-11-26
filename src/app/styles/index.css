@@ -1,0 +1,285 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens. Apple-style dark: true black, graphite surfaces, Apple label greys,
+ * and one spectral light (blue, violet, pink, orange) that only appears as light, never as fill.
+ */
+:root {
+  color-scheme: dark;
+  --radius: 22px;
+  --background: #000000;
+  --foreground: #f5f5f7;
+  --card: #1c1c1e;
+  --card-foreground: var(--foreground);
+  --popover: #1c1c1e;
+  --popover-foreground: var(--foreground);
+  --primary: #f5f5f7;
+  --primary-foreground: #000000;
+  --secondary: #2c2c2e;
+  --secondary-foreground: var(--foreground);
+  --muted: #1c1c1e;
+  --muted-foreground: #a1a1a6;
+  --subtle-foreground: #6e6e73;
+  --accent: #2c2c2e;
+  --accent-foreground: var(--foreground);
+  --destructive: #ff453a;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #2997ff;
+  --link: #2997ff;
+  --spectrum-blue: #0894ff;
+  --spectrum-violet: #c959dd;
+  --spectrum-pink: #ff2e54;
+  --spectrum-orange: #ff9004;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: var(--radius);
+  --radius-xl: 28px;
+  /* SF Pro on Apple devices; Inter (with optical sizing) everywhere else. */
+  --font-sans:
+    'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Inter',
+    system-ui, sans-serif;
+  --spacing-13: 3.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  body {
+    @apply min-h-svh bg-background font-sans text-foreground;
+    overflow-x: clip;
+    letter-spacing: -0.011em;
+  }
+  ::selection {
+    background: rgb(41 151 255 / 0.4);
+  }
+}
+
+/* Apple-style display type: heavy, tight, optically sized. */
+@utility type-display {
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  font-variation-settings: 'opsz' 32;
+}
+@utility type-headline {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  font-variation-settings: 'opsz' 32;
+}
+
+/* Spectral fill for whole headlines (never a single accented word). */
+@utility text-spectrum {
+  background: linear-gradient(
+    100deg,
+    var(--spectrum-blue),
+    var(--spectrum-violet) 35%,
+    var(--spectrum-pink) 65%,
+    var(--spectrum-orange)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Brushed-metal silver used for the hero name. */
+@utility text-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 45%, #8e8e93 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Liquid glass ---------- */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.025) 55%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -1px 1px rgb(255 255 255 / 0.04),
+    0 20px 50px -20px rgb(0 0 0 / 0.8);
+}
+/* Specular rim: bright top-left, faint bottom-right, like light hitting a curved edge. */
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 0.5),
+    rgb(255 255 255 / 0.06) 30%,
+    rgb(255 255 255 / 0.02) 70%,
+    rgb(255 255 255 / 0.28)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.liquid-glass-tinted {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.05) 55%);
+}
+/* GlassiFy supplies the refracting backdrop-filter; keep our rim and shadow instead of its own. */
+.liquid-glass.glassify {
+  border: 0;
+  filter: none;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    inset 0 -1px 1px rgb(255 255 255 / 0.05),
+    0 20px 50px -20px rgb(0 0 0 / 0.8);
+}
+
+/* Spectral glow border that wakes up on hover (Apple Intelligence style). */
+.spectral-edge {
+  position: relative;
+}
+.spectral-edge::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--edge-angle, 0deg),
+    var(--spectrum-blue),
+    var(--spectrum-violet),
+    var(--spectrum-pink),
+    var(--spectrum-orange),
+    var(--spectrum-blue)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  filter: blur(0.5px);
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.spectral-edge:hover::after,
+.spectral-edge:focus-within::after,
+.spectral-edge[data-active='true']::after {
+  opacity: 1;
+  animation: edge-spin 4s linear infinite;
+}
+@property --edge-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes edge-spin {
+  to {
+    --edge-angle: 360deg;
+  }
+}
+
+/* ---------- Opening shot: lights come up, the name resolves out of blur. CSS-only. ---------- */
+.intro-curtain {
+  animation: curtain 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
+.intro-title {
+  animation: title-in 2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0.6s);
+}
+.intro-fade {
+  animation: fade-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 1.4s);
+}
+
+@keyframes curtain {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes title-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.05em;
+    filter: blur(24px);
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: -0.045em;
+    filter: blur(0);
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

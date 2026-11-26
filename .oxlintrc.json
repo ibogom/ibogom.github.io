@@ -1,0 +1,164 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "react-perf", "jsx-a11y", "import", "unicorn", "oxc"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
+  "ignorePatterns": ["dist", "node_modules", "**/*.vendor.js"],
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-explicit-any": "error",
+    "import/no-cycle": "error",
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        "allow": ["**/*.css"]
+      }
+    ],
+    "no-console": [
+      "warn",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "unicorn/filename-case": [
+      "error",
+      {
+        "case": "kebabCase"
+      }
+    ],
+    "react-perf/jsx-no-new-object-as-prop": "off",
+    "react-perf/jsx-no-new-array-as-prop": "off",
+    "react-perf/jsx-no-new-function-as-prop": "off",
+    "react-perf/jsx-no-jsx-as-prop": "off",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": [
+              "@/*/*/ui/*",
+              "@/*/*/hooks/*",
+              "@/*/*/lib/*",
+              "@/*/*/types/*",
+              "@/*/*/data/*"
+            ],
+            "message": "FSD: import a slice through its public index.ts only."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/app/*",
+                  "@/app",
+                  "@/pages/*",
+                  "@/features/*",
+                  "@/entities/*",
+                  "@/widgets/*"
+                ],
+                "message": "FSD: shared may import only external packages."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/entities/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/pages/*", "@/features/*", "@/widgets/*", "@/entities/*/*/**"],
+                "message": "FSD: entities may import only shared (and app/providers)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/widgets/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/pages/*", "@/features/*", "@/entities/*", "@/widgets/*/*/**"],
+                "message": "FSD: widgets are props-in/callbacks-out UI; import only shared."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/pages/*",
+                  "@/features/*",
+                  "@/*/*/ui/*",
+                  "@/*/*/hooks/*",
+                  "@/*/*/lib/*"
+                ],
+                "message": "FSD: features never import other features or pages, and use public APIs only."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/pages/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/pages/*", "@/app/routes/*", "@/*/*/ui/*", "@/*/*/hooks/*"],
+                "message": "FSD: pages compose features/widgets via public APIs only."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["*.config.ts", "commitlint.config.ts", "scripts/**"],
+      "rules": {
+        "unicorn/filename-case": "off",
+        "no-console": "off",
+        "no-await-in-loop": "off"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "singleQuote": true,
+  "semi": true,
+  "trailingComma": "all",
+  "sortPackageJson": true,
+  "sortTailwindcss": {
+    "stylesheet": "./src/app/styles/index.css",
+    "functions": ["cn", "cva"]
+  },
+  "sortImports": {
+    "newlinesBetween": true,
+    "internalPattern": ["@/"],
+    "customGroups": [
+      {
+        "groupName": "fsd-app",
+        "elementNamePattern": ["@/app", "@/app/**"]
+      },
+      {
+        "groupName": "fsd-pages",
+        "elementNamePattern": ["@/pages/**"]
+      },
+      {
+        "groupName": "fsd-features",
+        "elementNamePattern": ["@/features/**"]
+      },
+      {
+        "groupName": "fsd-entities",
+        "elementNamePattern": ["@/entities/**"]
+      },
+      {
+        "groupName": "fsd-widgets",
+        "elementNamePattern": ["@/widgets/**"]
+      },
+      {
+        "groupName": "fsd-shared",
+        "elementNamePattern": ["@/shared/**"]
+      }
+    ],
+    "groups": [
+      "side_effect_style",
+      "side_effect",
+      ["builtin", "external"],
+      "fsd-app",
+      "fsd-pages",
+      "fsd-features",
+      "fsd-entities",
+      "fsd-widgets",
+      "fsd-shared",
+      ["parent", "sibling", "index"],
+      "type",
+      "unknown"
+    ]
+  },
+  "ignorePatterns": [
+    "dist",
+    "pnpm-lock.yaml",
+    "public/**/*.txt",
+    "public/**/*.xml",
+    "**/*.vendor.js"
+  ]
+}

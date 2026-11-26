@@ -1,0 +1,30 @@
+# Supply-chain hardening. pnpm reads these settings from this file (pnpm 10).
+# See https://pnpm.io/settings and SECURITY.md.
+
+# Refuse versions published less than 24 hours ago (minutes). Most malicious
+# releases are caught and unpublished within that window.
+minimumReleaseAge: 1440
+
+# Install scripts (preinstall/postinstall) are blocked by default in pnpm 10.
+# Only the packages listed here may run them; anything new fails the install
+# instead of being silently skipped.
+strictDepBuilds: true
+onlyBuiltDependencies: []
+
+# Fail if a package's provenance/trusted-publisher evidence gets weaker than in
+# an earlier version (typical sign of a hijacked maintainer account).
+trustPolicy: no-downgrade
+
+# Transitive dependencies may only come from the registry, never from git
+# repos or tarball URLs.
+blockExoticSubdeps: true
+
+# Enforce "engines" (Node 24.22.2, pnpm 10.28.0) on install.
+engineStrict: true
+
+# Re-check the lockfile matches package.json before every `pnpm run`.
+verifyDepsBeforeRun: error
+
+# Peer dependency problems are errors, not warnings.
+strictPeerDependencies: true
+resolutionMode: highest
