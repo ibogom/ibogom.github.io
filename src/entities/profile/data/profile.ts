@@ -59,7 +59,8 @@ export const profile: Profile = {
       title: 'Hard integrations',
       summary:
         'Payment and game providers, KYC, CRM and bonus engines, headless CMS, crypto wallets: the parts where money and compliance live.',
-      proof: 'Bonus engines, headless CMS, KYC, payment and game providers, Stripe, Web3 wallets.',
+      proof:
+        'Stripe, Coinflow, PaymentIQ, KYC, Twilio, SendGrid, bonus engines, headless CMS, game providers, Web3 wallets.',
     },
     {
       id: 'ai',
